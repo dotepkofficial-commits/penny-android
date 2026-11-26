@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">PENNY</string>
+    <string name="app_tagline">Every rupee counts.</string>
+    <string name="notification_listener_label">PENNY Transaction Capture</string>
+    <string name="overlay_channel_name">Floating Spending Bubble</string>
+    <string name="overlay_channel_desc">Keeps PENNY's floating daily spending bubble active when enabled.</string>
+</resources>

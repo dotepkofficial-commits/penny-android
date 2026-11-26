@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class com.penny.app.data.local.entity.** { *; }
+-keep class com.penny.app.data.security.** { *; }
