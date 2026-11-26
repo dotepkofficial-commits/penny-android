@@ -31,12 +31,12 @@ class TransactionParser @Inject constructor() {
         )
 
         private val OTP_OR_PROMO_REGEX = Regex(
-            "\b(otp|one time password|verification code|cvv|pin|offer|cashback up to|pre-approved|apply now|missed call)\b",
+            """\b(otp|one time password|verification code|cvv|pin|offer|cashback up to|pre-approved|apply now|missed call)\b""",
             RegexOption.IGNORE_CASE
         )
 
         private val AMOUNT_REGEX = Regex(
-            "(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)",
+            """(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)""",
             RegexOption.IGNORE_CASE
         )
 
@@ -57,17 +57,17 @@ class TransactionParser @Inject constructor() {
         )
 
         private val MERCHANT_REGEXES = listOf(
-            Regex("(?:at|to|towards|for|on|via)\s+([A-Za-z0-9&._\- ]{2,32}?)(?:\s+(?:on|via|using|ref|upi|avl|bal|from|dated|\.)|$)", RegexOption.IGNORE_CASE),
-            Regex("(?:paid|sent)\s+([A-Za-z0-9&._\- ]{2,32}?)\s+(?:₹|rs|inr)", RegexOption.IGNORE_CASE)
+            Regex("""(?:at|to|towards|for|on|via)\s+([A-Za-z0-9&._\- ]{2,32}?)(?:\s+(?:on|via|using|ref|upi|avl|bal|from|dated|\.)|$)""", RegexOption.IGNORE_CASE),
+            Regex("""(?:paid|sent)\s+([A-Za-z0-9&._\- ]{2,32}?)\s+(?:₹|rs|inr)""", RegexOption.IGNORE_CASE)
         )
 
         private val ACCOUNT_HINT_REGEX = Regex(
-            "(?:a/c|acct|account|card|xx|ending)\s*(?:no\.?\s*)?(?:xx+|\*+)?([0-9]{3,4})",
+            """(?:a/c|acct|account|card|xx|ending)\s*(?:no\.?\s*)?(?:xx+|\*+)?([0-9]{3,4})""",
             RegexOption.IGNORE_CASE
         )
 
         private val REF_ID_REGEX = Regex(
-            "(?:utr|ref(?:\s*no)?|rrn|upi\s*ref)[:\s#-]*([A-Za-z0-9]{6,22})",
+            """(?:utr|ref(?:\s*no)?|rrn|upi\s*ref)[:\s#-]*([A-Za-z0-9]{6,22})""",
             RegexOption.IGNORE_CASE
         )
     }
@@ -134,7 +134,7 @@ class TransactionParser @Inject constructor() {
             val match = regex.find(body) ?: regex.find(title)
             val raw = match?.groupValues?.getOrNull(1)?.trim()
             if (!raw.isNullOrBlank() && raw.length >= 2) {
-                val cleaned = raw.replace(Regex("\s+"), " ").trim('.', '-', ' ')
+                val cleaned = raw.replace(Regex("""\s+"""), " ").trim('.', '-', ' ')
                 if (cleaned.length >= 2 && !cleaned.all { it.isDigit() }) {
                     return cleaned.take(36)
                 }
